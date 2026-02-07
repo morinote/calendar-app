@@ -1,0 +1,381 @@
+@charset "UTF-8";
+
+/* Calendar App Styles */
+
+:root {
+  --header-height: 64px;
+  --primary-color: #3788d8;
+  --bg-color: #f4f4f4;
+  --text-color: #333;
+  --border-color: #ddd;
+  --spacing-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  height: var(--header-height);
+  background-color: #fff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md);
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.search-wrapper input {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  width: 250px;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  flex: 1;
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Main Content (Calendar & Categories) */
+.main-content {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* PC: 3:1 ratio */
+  gap: var(--spacing-md);
+  /* カレンダーエリアの高さを確保 */
+  flex: 1;
+}
+
+.calendar-area {
+  background: #fff;
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-area {
+  background: #fff;
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  overflow-y: auto;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.category-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.btn-icon {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0 8px;
+  line-height: 1.5;
+}
+
+.btn-icon:hover {
+  background-color: #f0f0f0;
+}
+
+/* Bottom Content (Stats & Data) */
+.bottom-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.stats-area, .data-area {
+  background: #fff;
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.stats-area {
+  position: relative;
+  height: 320px;
+}
+
+/* CSV Actions */
+.csv-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: var(--spacing-md);
+}
+
+/* Responsive Design (<1023px) */
+@media (max-width: 1023px) {
+  .app-header {
+    height: auto;
+    flex-direction: column;
+    padding: 10px var(--spacing-md);
+    gap: 10px;
+  }
+
+  .main-content {
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+  }
+
+  .bottom-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-wrapper input {
+    width: 100%; /* スマホでは検索ボックスを広げる */
+  }
+
+  /* Touch targets for mobile */
+  button, input, .fc-event {
+    min-height: 44px;
+  }
+
+  .csv-actions {
+    flex-direction: column;
+  }
+
+  .csv-actions button {
+    width: 100%;
+  }
+
+  /* FullCalendar Toolbar Responsive */
+  .fc-header-toolbar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .fc-toolbar-title {
+    font-size: 1.2rem !important;
+  }
+
+  .fc-button {
+    padding: 6px 10px !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* FullCalendar Header Fix for Mobile */
+  .fc-col-header-cell-cushion {
+    font-size: 0.75rem; /* フォントサイズを縮小 */
+    padding: 2px 0 !important; /* パディングを削除 */
+  }
+
+  /* 日付と曜日を縦積みにする */
+  .fc-header-date,
+  .fc-header-day {
+    display: block;
+  }
+
+  /* スマホ時はチェックマークを非表示にしてタイトルを表示 */
+  .event-icon {
+    display: none;
+  }
+
+  /* モーダルの日時入力を縦積みに */
+  .date-range-group {
+    flex-direction: column;
+  }
+}
+
+/* FullCalendar Customization */
+#calendar {
+  flex: 1;
+}
+
+.fc-event.event-planned {
+  border-width: 2px;
+  border-style: solid;
+  font-weight: bold;
+}
+
+.fc-event-custom-content {
+  padding: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+.modal.hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.date-range-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+/* Category Tree */
+.category-tree ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.category-tree li {
+  margin-bottom: 4px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.category-item:hover {
+  background-color: #f0f0f0;
+}
+
+.category-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+.category-children {
+  padding-left: 20px;
+  border-left: 2px solid var(--border-color);
+  margin-left: 10px;
+}
+
+/* Search Results */
+.search-result-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-result-item {
+  padding: 8px 12px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-result-item:hover {
+  background-color: #f9f9f9;
+}
